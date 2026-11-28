@@ -5,8 +5,8 @@
    Le richieste a GitHub (api.github.com) NON passano mai dalla cache: vanno sempre in rete. */
 importScripts('versione.js'); // definisce self.VERSIONE
 
-const CACHE = 'pubblica-' + self.VERSIONE;
-const FILE = [
+const CACHE =( 'pubblica-' + self.VERSIONE)+'-brand-20261128';
+const FILE = ['./lollo-logo.png',
   './',
   'index.html',
   'manifest.webmanifest',
