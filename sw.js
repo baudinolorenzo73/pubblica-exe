@@ -5,15 +5,16 @@
    Le richieste a GitHub (api.github.com) NON passano mai dalla cache: vanno sempre in rete. */
 importScripts('versione.js'); // definisce self.VERSIONE
 
-const CACHE =( 'pubblica-' + self.VERSIONE)+'-brand-20261128';
-const FILE = ['./lollo-logo.png',
+const CACHE = 'pubblica-' + self.VERSIONE;
+const FILE = [
   './',
   'index.html',
   'manifest.webmanifest',
   'versione.js',
   'icone/icona-192.png',
   'icone/icona-512.png',
-  'icone/icona-maskable-512.png'
+  'icone/icona-maskable-512.png',
+  'icone/logo-lollo.png'
 ];
 
 /* Installazione: scarica tutti i file della nuova versione, saltando la cache del browser.
@@ -75,7 +76,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method === 'POST' && url.origin === self.location.origin && url.pathname.endsWith('/condividi')) {
     e.respondWith(riceviCondivisi(req)); return;
   }
-  if (req.method !== 'GET' || url.origin !== self.location.origin) return; // GitHub e altri siti: rete normale
+  if (req.method !== 'GET' || url.origin !== self.location.origin || req.cache === 'no-store') return; // Il collaudo live non deve usare la cache della PWA.
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const inCache = await cache.match(req, { ignoreSearch: true })

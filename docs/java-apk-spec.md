@@ -1,5 +1,7 @@
 # Pubblica 3.17 — compilazione Java Android
 
+Aggiornamento 3.19.1: la preparazione apre direttamente l’anteprima oppure scarica uno ZIP riutilizzabile dalla 3.19.1 in poi. È una patch che include il solo workflow Java anche con «Conserva», non elimina file e richiede «Pubblica ora». Il risultato rimanda a GitHub Actions, dove scaricare l’artifact ZIP contenente gli APK. Il resto di questo documento descrive la prima versione della funzione.
+
 ## Specifica
 
 - R1: aggiungere una voce Java Android nel sottomenu Compila.
